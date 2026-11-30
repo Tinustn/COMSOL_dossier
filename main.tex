@@ -1,0 +1,55 @@
+\documentclass[a4paper,10pt]{report}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{float} % Voor betere plaatsing van afbeeldingen
+\usepackage[hidelinks]{hyperref} % Klikbare inhoudsopage 
+\usepackage{tabularx} % Betere tabellen
+\usepackage{tocbibind} % Betere inhoudsopgave
+\usepackage{titlesec} 
+\usepackage[backend=biber,style=apa]{biblatex}
+\addbibresource{references.bib}
+\usepackage{fancyhdr}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage[labelfont=bf]{caption}
+\renewcommand{\figurename}{Figuur}
+
+%titelpagina
+% Verandert de opmaak van het hoofdstuk: geen "Hoofdstuk 1" op een losse regel, 
+% maar gewoon "1. Titel" net als een section.
+\titleformat{\chapter}[hang]
+  {\normalfont\huge\bfseries}{\thechapter.}{1em}{}
+
+% Haalt de enorme witruimte boven (en eventueel onder) de titel weg.
+% De -50pt trekt de titel omhoog.
+\titlespacing*{\chapter}{0pt}{-50pt}{20pt}
+
+%Hoofd- en voettekst
+\fancypagestyle{fancy}{
+  \fancyhf{} % Maak velden leeg
+  \lhead{\rightmark}
+  \rhead{\includegraphics[width=2cm]{Images/logo_sax/lg_saxion_rgb.jpg}}
+  \cfoot{Comsol Dossier Martijn Haverkort, 568131}
+  \rfoot{\thepage}
+  \renewcommand{\headrulewidth}{0.4pt} % Optioneel: scheidingslijn bovenin
+}
+% Pas ook de 'plain' stijl aan voor hoofdstukpagina's
+\fancypagestyle{plain}{
+  \fancyhf{} % Maak velden leeg
+  \rhead{\includegraphics[width=2cm]{Images/logo_sax/lg_saxion_rgb.jpg}}
+  \cfoot{Comsol Dossier Martijn Haverkort, 568131}
+  \rfoot{\thepage}
+  \renewcommand{\headrulewidth}{0.4pt} % Optioneel: scheidingslijn bovenin
+}
+
+\begin{document}
+\include{titlepage}
+\pagestyle{fancy}
+
+\tableofcontents
+
+\include{Chapters/Hoofdstuk 3/Hoofdstuk_3}
+\include{Chapters/Hoofdstuk 4/Hoofdstuk_4}
+\include{Chapters/Hoofdstuk 6/Hoofdstuk_6}
+
+\end{document}

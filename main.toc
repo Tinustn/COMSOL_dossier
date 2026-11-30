@@ -1,0 +1,11 @@
+\contentsline {chapter}{Contents}{1}{chapter*.1}%
+\contentsline {chapter}{Hoofdstuk 3}{2}{section*.3}%
+\contentsline {section}{Opdracht 1}{2}{section*.4}%
+\contentsline {section}{Opdracht 2}{7}{section*.10}%
+\contentsline {section}{Opdracht 3}{16}{section*.18}%
+\contentsline {section}{Opdracht 4}{21}{section*.24}%
+\contentsline {chapter}{Hoofdstuk 4}{24}{section*.29}%
+\contentsline {section}{Opdracht 1}{24}{section*.30}%
+\contentsline {section}{Opdracht 2}{31}{section*.39}%
+\contentsline {chapter}{Hoofdstuk 6}{32}{section*.41}%
+\contentsline {section}{Opdracht 1}{32}{section*.42}%

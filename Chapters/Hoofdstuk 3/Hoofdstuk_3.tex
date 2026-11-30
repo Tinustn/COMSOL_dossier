@@ -1,0 +1,594 @@
+\chapter*{Hoofdstuk 3}
+\phantomsection
+\addcontentsline{toc}{chapter}{Hoofdstuk 3}
+
+\section*{Opdracht 1}
+\phantomsection
+\addcontentsline{toc}{section}{Opdracht 1}
+\markright{Opdracht 1}
+
+\subsection*{Vraag 1}
+\textit{Start een nieuw Comsolmodel waarin je het 2D model gaat opzetten. Zet het model op, d.w.z. bouw de geometrie, voeg materiaal toe, definieer de randvoorwaarden,
+mesh en los op.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Images/Chap_3/Opdr_1/Opdracht_3_1_1.png}
+    \caption{Uitwerking Comsolmodel opdracht 1, vraag 1}
+\end{figure}
+
+\subsection*{Vraag 2}
+\textit{Met onze keuze voor een 2D model hebben we eigenlijk iets aangenomen over de
+temperatuur van het water zonder dat we dit expliciet genoemd hebben. Kun je
+toelichten wat we hebben aangenomen?}\\
+\\
+\noindent De aanname die we hebben gemaakt is dat de temperatuur van het water constant is in de richting van de diepte. Dit betekent dat we aannemen dat er geen significante temperatuurgradiënten optreden in de verticale richting, waardoor we het probleem kunnen vereenvoudigen tot een tweedimensionaal model. Hierdoor kunnen we de warmteoverdracht en stroming in het water analyseren zonder rekening te houden met variaties in temperatuur die zich in de diepte zouden kunnen voordoen.
+
+\subsection*{Vraag 3}
+\textit{Standaard wordt bij de Results alleen een figuur gegeven met het temperatuursveld
+in het blok. Voeg aan deze figuur een plot toe waarin de warmtestroomdichtheid
+als vectorveld wordt weergegeven. Voeg in dezelfde figuur ook een plot toe
+waarin je isothermen (lijnen van gelijke temperatuur) laat zien. Experimenteer
+met de settings van de plots om een duidelijke figuur te verkrijgen.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Images/Chap_3/Opdr_1/Opdracht_3_1_3_2.png}
+    \caption{Uitwerking Comsolmodel opdracht 1, vraag 3}
+\end{figure}
+
+\subsection*{Vraag 4}
+\textit{De warmtestroomdichtheid en de isothermen zijn fysisch aan elkaar verbonden.
+Als het goed is zie je dat de richting waarin de warmte stroomt altijd loodrecht
+op de isothermen is. Kun je dit verklaren?}\\
+
+\noindent De warmtestroomdichtheid is een vector die de richting en grootte van de warmteoverdracht aangeeft. Isothermen zijn lijnen van gelijke temperatuur. Volgens de natuurkundige principes van warmteoverdracht stroomt warmte altijd van gebieden met hogere temperatuur naar gebieden met lagere temperatuur. Dit betekent dat de warmtestroomdichtheid loodrecht op de isothermen staat, omdat warmteoverdracht plaatsvindt in de richting van het grootste temperatuurverschil, wat altijd haaks staat op de lijnen van gelijke temperatuur.
+
+\subsection*{Vraag 5}
+\textit{De lengte van de vectoren zijn een maat voor de grootte van de warmtestroomdichtheid.
+Als je naar de figuur kijkt zie je dat de vectoren het langst zijn op
+plekken waar de isothermen dicht bij elkaar liggen. Kun je dit fysische verklaren?}\\
+
+\noindent De lengte van de vectoren in het warmtestroomdichtheidsveld geeft de grootte van de warmtestroom aan. Wanneer de isothermen dicht bij elkaar liggen, betekent dit dat er een groot temperatuurverschil over een korte afstand is. Volgens de wet van Fourier voor warmtegeleiding is de warmtestroom evenredig met de temperatuurgradiënt. Daarom zijn de vectoren langer op plaatsen waar de isothermen dicht bij elkaar liggen, omdat daar de temperatuurgradiënt groter is, wat resulteert in een grotere warmtestroomdichtheid.
+
+\subsection*{Vraag 6}
+\textit{We gaan berekenen hoeveel vermogen aan warmte aan de wanden met temperatuur
+van 70$^{\circ}$C wordt ontrokken. Tijdens de demonstratie hebben we dit met een
+derived value-surface integration gedaan. Maar nu we een model in 2D hebben, zijn de wanden modelleerd als lijnen. Nu moeten we dus een Line integration
+gebruiken. Bereken dit totale vermogen. Welke eenheid geeft Comsol voor dit vermogen?}\\
+
+\noindent Het totale vermogen is 1.2448 E5 W/m.
+
+\subsection*{Vraag 7}
+\textit{Als het goed is, is het je opgevallen dat de eenheid voor totale vermogen niet
+correct is. Comsol geeft de eenheid W/m, in plaats van W. Dit komt natuurlijk
+omdat we de derde dimensie (de hoogte) niet in ons model hebben meegenomen.
+We zouden toch graag op fysisch correcte eenheden komen en ook de juiste waarde
+verkrijgen. Hiervoor heeft Comsol een interne variabele die een afstand voor de
+dimensie voorstelt die niet in het model is meegenomen, aangezien we een 2D
+model hebben gemaakt. De waarde van deze variabele is te vinden wanneer je op
+de physics node klikt (dus Heat Transfer in Solids). Je ziet dan in de settings het
+onderstaande: (Zie afbeelding dictaat) De variabele heet ht.dz. Om nu het totale vermogen te berekenen middels de
+Line integration van de vorige vraag, vermenigvuldigen we simpelweg met deze
+variabele. Bij Expression voer je dus het volgende in: ht.ndflux*ht.dz. Check
+dat de eenheid nu wel klopt.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Images/Chap_3/Opdr_1/Opdracht_3_1_7.png}
+    \caption{Uitwerking Comsolmodel opdracht 1, vraag 7}
+\end{figure} 
+
+\noindent Het totale vermogen is nu 1.2448 E5 W, wat klopt.
+
+\subsection*{Vraag 8}
+\textit{De temperatuur op een cilinderwand is niet constant. We willen dit graag zichtbaar
+maken. Maak een figuur (1D plot group) en plot de temperatuur op de
+cilinderwand. Doe dit voor de eerste en de derde cilinder van links gezien.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Images/Chap_3/Opdr_1/Opdracht_3_1_8.png}
+    \caption{Uitwerking Comsolmodel opdracht 1, vraag 8}
+\end{figure}
+
+\subsection*{Vraag 9}
+\textit{Bereken met een derived value de gemiddelde temperatuur (in graden Celsius) op
+de cilinderwand. Doe dat weer voor dezelfde cilinders als waar je de temperatuur
+van geplot hebt.}\\
+
+\noindent De gemiddelde temperatuur op de cilinderwand van de eerste cilinder is 43.75$^{\circ}$C en van de derde cilinder is 42.868$^{\circ}$C.
+
+\subsection*{Vraag 10}
+\textit{Je ziet dat de temperatuur niet heel veel varieert op de cilinderwand. Stel dat we
+de simulatie opnieuw willen uitvoeren maar nu met een andere voorwaarde voor
+de cilinderwanden. In plaats van de convectieve warmteoverdracht voorwaarde
+nemen we de simpele voorwaarde van een constante temperatuur op de cilinderwanden.
+We nemen dan natuurlijk de zojuist bepaalde gemiddelde temperatuur
+op de cilinderwand van de derde cilinder. We willen de resultaten van beide simulaties
+wel met elkaar kunnen vergelijken. Om dit voor elkaar te krijgen, voegen
+we eerst een nieuwe study toe.
+Boven in het scherm klik je op study, dan in de ribbon op Add Study. Kies
+dan weer Stationary study. Nu kun je de randvoorwaarde veranderen en een
+constante temperatuur op de cilinderwanden opleggen. Wanneer je nu de nieuwe
+study simuleert komt er een tweede dataset in de Results node.
+We willen de temperatuurvelden van de twee studies met elkaar vergelijken. Met
+de surface plot wordt dit niet echt goed zichtbaar. In plaats daarvan is het
+misschien overzichtelijker als je de isothermen met elkaar vergelijkt.
+Maak een nieuwe figuur waaraan je twee contour plots toevoegt. Bij de eerste
+contourplot plot je de isothermen waarbij je naar study 1 verwijst. Bij de tweede
+contourplot plot je de isothermen waarbij je naar study 2 verwijst. Het is hierbij
+wel verstandig om niet zomaar een aantal isothermen te plotten, maar isothermen
+die overeenkomen met bepaalde temperaturen. Probeer zelf te achterhalen waar
+in de settings je dit kan invoeren. Beschrijf het verschil in temperatuurveld.}\\ 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Images/Chap_3/Opdr_1/Opdracht_3_1_10_3.png}
+    \caption{Uitwerking Comsolmodel opdracht 1, vraag 10}
+\end{figure}
+
+\noindent Het verschil in temperatuurveld is dat bij de eerste studie (met convectieve warmteoverdracht) de temperatuur op de cilinderwanden varieert, terwijl bij de tweede studie (met constante temperatuur) de temperatuur op de cilinderwanden uniform is. Dit resulteert in een meer gelijkmatige verdeling van de temperatuur in het vloeistofgebied rondom de cilinders in de tweede studie, terwijl er in de eerste studie duidelijke temperatuurgradiënten aanwezig zijn.
+
+\newpage
+\section*{Opdracht 2}
+\phantomsection
+\addcontentsline{toc}{section}{Opdracht 2}
+\markright{Opdracht 2}
+
+\subsection*{Vraag 1}
+\textit{Laat middels een berekening zien dat de vervangingsweerstand voor bovenstaande
+netwerk 2.925 KW bedraagt.}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[scale=0.85, every node/.style={transform shape}]
+        
+        % Buitenste rechthoek (totaal 1+5+10+6 = 22 cm breed, 12 cm hoog)
+        % We gebruiken 1 cm = 0.6 cm in TikZ voor een mooi formaat op de pagina.
+        \def\s{0.6} % schaalfactor
+        
+        % Coördinaten van de verticale lijnen (van links naar rechts):
+        % x0 = 0, x1 = 1, x2 = 1+5=6, x3 = 6+10=16, x4 = 16+6=22
+        
+        % Teken alle blokken / vakken
+        % Vak A (1 x 12)
+        \draw[thick] (0,0) rectangle (1*\s,12*\s);
+        \node at (0.5*\s, 6*\s) {$A$};
+        
+        % Vakken links (tussen x=1 en x=6, breedte 5)
+        % Onderste C (1x 4 hoog)
+        \draw[thick] (1*\s,0) rectangle (6*\s,4*\s);
+        \node at (3.5*\s, 2*\s) {$C$};
+        
+        % Vak B (tussen y=4 en y=8, hoogte 4)
+        \draw[thick] (1*\s,4*\s) rectangle (6*\s,8*\s);
+        \node at (3.5*\s, 6*\s) {$B$};
+        
+        % Bovenste C (tussen y=8 en y=12, hoogte 4)
+        \draw[thick] (1*\s,8*\s) rectangle (6*\s,12*\s);
+        \node at (3.5*\s, 10*\s) {$C$};
+        
+        % Vakken midden (tussen x=6 en x=16, breedte 10)
+        % Onderste E (hoogte 6)
+        \draw[thick] (6*\s,0) rectangle (16*\s,6*\s);
+        \node at (11*\s, 3*\s) {$E$};
+        
+        % Bovenste D (hoogte 6)
+        \draw[thick] (6*\s,6*\s) rectangle (16*\s,12*\s);
+        \node at (11*\s, 9*\s) {$D$};
+        
+        % Vak F rechts (tussen x=16 en x=22, breedte 6)
+        \draw[thick] (16*\s,0) rectangle (22*\s,12*\s);
+        \node at (19*\s, 10.5*\s) {$F$};
+
+        % --- Afmetingen en pijlen onderkant ---
+        % 1 cm pijl
+        \draw[<->, >=stealth] (0,-0.6) -- (1*\s,-0.6);
+        \node[below] at (0.5*\s,-0.6) {\footnotesize $1\text{ cm}$};
+        
+        % 5 cm pijl
+        \draw[<->, >=stealth] (1*\s,-0.6) -- (6*\s,-0.6);
+        \node[below] at (3.5*\s,-0.6) {\footnotesize $5\text{ cm}$};
+        
+        % 10 cm pijl
+        \draw[<->, >=stealth] (6*\s,-0.6) -- (16*\s,-0.6);
+        \node[below] at (11*\s,-0.6) {\footnotesize $10\text{ cm}$};
+        
+        % 6 cm pijl rechtsonder
+        \draw[<->, >=stealth] (16*\s,-0.6) -- (22*\s,-0.6);
+        \node[below] at (19*\s,-0.6) {\footnotesize $6\text{ cm}$};
+
+        % --- Afmetingen binnenin (hoogtes) ---
+        % Linker C hoogte (4 cm)
+        \draw[<->, >=stealth] (2.5*\s, 8*\s) -- (2.5*\s, 12*\s);
+        \node[right] at (2.5*\s, 10*\s) {\footnotesize $4\text{ cm}$};
+
+        % B hoogte (4 cm)
+        \draw[<->, >=stealth] (2.5*\s, 4*\s) -- (2.5*\s, 8*\s);
+        \node[left] at (2.5*\s, 6*\s) {\footnotesize $4\text{ cm}$};
+
+        % Onderste C hoogte (4 cm)
+        \draw[<->, >=stealth] (2.5*\s, 0) -- (2.5*\s, 4*\s);
+        \node[left] at (2.5*\s, 2*\s) {\footnotesize $4\text{ cm}$};
+
+        % D hoogte (6 cm)
+        \draw[<->, >=stealth] (13*\s, 6*\s) -- (13*\s, 12*\s);
+        \node[left] at (13*\s, 9*\s) {\footnotesize $6\text{ cm}$};
+
+        % F hoogte rechts (12 cm)
+        \draw[<->, >=stealth] (17.5*\s, 0) -- (17.5*\s, 12*\s);
+        \node[left] at (17.5*\s, 6*\s) {\footnotesize $12\text{ cm}$};
+
+        % --- Warmtestromen en temperaturen ---
+        % Inkomende warmtestroom links
+        \draw[->, >=stealth, ultra thick] (-1.2*\s, 5.5*\s) -- (-0.2*\s, 5.5*\s);
+        \node at (-0.7*\s, 6.2*\s) {$\dot{Q}$};
+
+        % Temperatuur links boven (300 C)
+        \node[left] at (-0.2*\s, 9.5*\s) {$300\,^\circ\text{C}$};
+        \draw[->, >=stealth, bend right=45] (-0.5*\s, 8.8*\s) -- (-0.2*\s, 8.2*\s);
+
+        % Uitgaande warmtestroom rechts
+        \draw[->, >=stealth, ultra thick] (22.2*\s, 5.5*\s) -- (23.2*\s, 5.5*\s);
+        \node at (22.7*\s, 6.2*\s) {$\dot{Q}$};
+
+        % Temperatuur rechts boven (100 C)
+        \node[right] at (22.2*\s, 9.5*\s) {$100\,^\circ\text{C}$};
+        \draw[->, >=stealth, bend left=45] (22.5*\s, 8.8*\s) -- (22.2*\s, 8.2*\s);
+
+    \end{tikzpicture}
+    \caption{Warmtedoorlatend systeem met componenten $A$ t/m $F$.}
+    \label{fig:warmtenetwerk}
+\end{figure}
+
+De warmtegeleidingscoëfficiënten van de verschillende materialen
+zijn: \begin{itemize}
+    \item K$_A$ = 2 W/mK
+    \item K$_B$ = 8 W/mK
+    \item K$_C$ = 20 W/mK
+    \item K$_D$ = 15 W/mK
+    \item K$_E$ = 35 W/mK
+    \item K$_F$ = 2 W/mK
+\end{itemize}
+
+De thermische geleidingsweerstand van een component kan worden berekend met de formule:
+\[R_gel = \frac{L}{K \cdot A}\]
+waarbij:
+\begin{itemize}
+    \item $L$ de dikte van het component is in meters,
+    \item $K$ de warmtegeleidingscoëfficiënt is in W/mK,
+    \item $A$ de oppervlakte is in m².
+\end{itemize}
+
+\noindent De vervangingsweerstand van het netwerk wordt dan bepaald door alle losse weerstanden te combineren. Hiervoor moet er dan wel rekening worden gehouen met de serie en parallel geschakelde componenten.
+
+\noindent De losse weerstanden zijn als volgt berekend:
+\begin{itemize}
+    \item R$_A$ = $\frac{0.01}{2 \cdot 0.0144} = 0.3472$ K/W
+    \item R$_B$ = $\frac{0.05}{8 \cdot 0.0048} = 1.3021$ K/W
+    \item R$_C$ = $\frac{0.05}{20 \cdot 0.0048} = 0.5208$ K/W
+    \item R$_D$ = $\frac{0.1}{15 \cdot 0.0072} = 0.9259$ K/W
+    \item R$_E$ = $\frac{0.1}{35 \cdot 0.0072} = 0.3968$ K/W
+    \item R$_F$ = $\frac{0.6}{2 \cdot 0.0144} = 2.0833$ K/W
+\end{itemize}
+
+\noindent Nu worden de parallel geschakelde componenten samengevoegd. De vervangingsweerstand van de parallel geschakelde componenten BC en DE wordt berekend met de formule:
+\[R_{CBC} = \frac{1}{\frac{1}{R_B} + \frac{1}{R_C} + \frac{1}{R_C}} =  0.2170 \text{ K/W}\] 
+\[R_{DE} = \frac{1}{\frac{1}{R_D} + \frac{1}{R_E}} = 0.2778 \text{ K/W}\]
+
+\noindent Waarna alle weerstanden in serie worden opgeteld om de totale vervangingsweerstand te berekenen:
+\[R_{totaal} = R_A + R_{BC} + R_{DE} + R_F = 2.925 \text{ K/W} \]
+
+
+\subsection*{Vraag 2}
+\textit{Bereken hiermee de grootte van de warmtestroom $\dot{Q}$.}\\
+
+De formule voor de warmtestroom is:
+\[\dot{Q} = \frac{\Delta T}{R_{totaal}}\]
+
+\noindent Waarbij $\Delta T$ het temperatuurverschil is tussen de twee uiteinden van het netwerk. In dit geval is $\Delta T = 300^\circ C - 100^\circ C = 200^\circ C$.
+
+\noindent De warmtestroom kan nu worden berekend:
+\[\dot{Q} = \frac{200}{2.925} \approx 68.38 \text{ W}\]
+
+\subsection*{Vraag 3}
+\textit{Bereken vervolgens wat de temperatuur zal zijn op het punt waar de lagen B, D en
+E elkaar raken.}\\
+
+\noindent De temperatuur op het punt waar de lagen B, D en E elkaar raken kan worden berekend door de warmtestroom door de componenten te volgen en de temperatuurverliezen te berekenen.
+
+\noindent De warmtestroom door de componenten is constant, dus we kunnen de temperatuurverliezen berekenen met de formule:
+\[\Delta T = \dot{Q} \cdot R\]
+
+\noindent De temperatuur op het punt waar de lagen B, D en E elkaar raken kan worden berekend door de temperatuurverliezen door de componenten A en de parallel geschakelde BC te berekenen en deze af te trekken van de ingangstemperatuur.
+
+\noindent De vervangingsweerstand $R_{A_BC}$ = R$_A$ + R$_{CBC}$ = 0.3472 + 0.2170 = 0.5642 K/W
+
+\noindent En door de warmtestroom $\dot{Q}$ door te combineren met de vervangingsweerstand van A en BC, kunnen we de temperatuur op het punt waar de lagen B, D en E elkaar raken berekenen:
+\[T_{BDE} = T_{in} - \dot{Q} \cdot R_{A\_BC} = 300 - 68.38 \cdot 0.5642 \approx 261.5^\circ C\]
+
+\subsection*{Vraag 4}
+\textit{Bereken ook de temperatuur op het punt waar de lagen D, E en F elkaar raken.}\\
+
+\noindent De vervangingsweerstand $R_{DE\_F}$ = R$_{DE}$ + R$_F$ = 0.2778 + 2.0833 = 2.3611 K/W
+
+\noindent En door de warmtestroom $\dot{Q}$ door te combineren met de vervangingsweerstand van DE en F, kunnen we de temperatuur op het punt waar de lagen D, E en F elkaar raken berekenen:
+\[T_{DEF} = T_{in} - \dot{Q} \cdot R_{A\_BC\_DE\_F} = 300 - 68.38 \cdot (R_A + R_{CBC} + R_{DE}) \approx 300 - 68.38 \cdot (0.3472 + 0.2170 + 0.2778)\] \[\approx 300 - 68.38 \cdot 0.8420 \approx 300 - 57.6 \approx 242.4^\circ C\]
+
+\subsection*{Vraag 5}
+\textit{De aanname dat de warmte in één richting stroomt heeft als gevolgd dat de temperatuur
+alleen afhankelijk zou zijn van de x-coördinaat. De isothermen zouden dus
+verticale lijnen zijn. In werkelijkheid zal de warmtestroom niet alleen in de x-richting
+stromen, maar zal er ook een y-component zijn. Licht toe waarom de warmte niet
+alleen in de x-richting kan stromen.}\\
+
+\noindent De warmte kan niet alleen in de x-richting stromen omdat de materialen in het netwerk verschillende warmtegeleidingscoëfficiënten hebben en de geometrie van het netwerk complex is. Hierdoor ontstaan temperatuurgradiënten in zowel de x- als de y-richting, waardoor de warmtestroom zich aanpast aan deze gradiënten. De aanwezigheid van parallel geschakelde componenten en variërende diktes van de lagen zorgt ervoor dat de warmte zich verspreidt in meerdere richtingen, wat resulteert in een warmtestroom met zowel x- als y-componenten.
+
+\subsection*{Vraag 6 t/m 10}
+
+\textit{Is gedaan :)}
+
+\subsection*{Vraag 11}
+\textit{Voeg bij de figuur met het temperatuursveld een contourplot toe waarin je isothermen
+plot voor de waarden 100 t/m 300 in stapjes van 5 ◦C. Merk op dat de contouren
+zeker niet helemaal verticaal zijn en dus dat het temperatuursveld echt 2D is.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Images/Chap_3/Opdr_1/Opdracht_3_2_11.jpg}
+    \caption{Uitwerking Comsolmodel opdracht 2, vraag 11}
+\end{figure}
+
+\subsection*{Vraag 12}
+\textit{Voeg nu aan dezelfde figuur ook een vectorplot toe waarin je de warmtegeleidingsstroom
+plot. Je ziet dan dat de warmtestroom in sommige materialen groter is dan
+in andere. Licht dit fysisch toe.}\\
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Images/Chap_3/Opdr_1/Opdracht_3_2_12.jpg}
+    \caption{Uitwerking Comsolmodel opdracht 2, vraag 12}
+\end{figure}
+
+\noindent De warmtestroom is afhankelijk van de warmtegeleidingscoëfficiënt van het materiaal en het temperatuurverschil over dat materiaal. Materialen met een hogere warmtegeleidingscoëfficiënt zullen meer warmte geleiden, wat resulteert in een grotere warmtestroom. Daarnaast kan de geometrie van het netwerk ervoor zorgen dat sommige materialen een groter oppervlak hebben waardoor er meer warmte doorheen kan stromen. Hierdoor zal de warmtestroom in sommige materialen groter zijn dan in andere, afhankelijk van hun fysische eigenschappen en de omstandigheden waaronder ze zich bevinden.
+
+\subsection*{Vraag 13}
+
+\textit{Om de temperaturen die analytisch berekend zijn te vergelijken met de simulatie kun
+je natuurlijk in de figuur op de gewenste lokaties klikken, je krijgt dan de waarde
+van de temperatuur waar je geklikt hebt. Beter is het echter om een Derived value
+te gebruiken. Voeg bij Derived values twee Point Evaluations toe en bepaal de
+temperaturen op de punten waar de materialen B, D en E elkaar raken en waar
+de materialen D, E en F elkaar raken. Vergelijk de resultaten met de analytisch
+berekende waarden.}\\
+
+\noindent De waardes zijn als volgt:
+\begin{itemize}[noitemsep, topsep=0pt]
+    \item Analytisch berekende temperatuur op het punt waar de lagen B, D en E elkaar raken: 261.5$^{\circ}$C
+    \item Simulatie berekende temperatuur op hetzelfde punt: 259.44$^{\circ}$C
+    \item Analytisch berekende temperatuur op het punt waar de lagen D, E en F elkaar raken: 242.4$^{\circ}$C
+    \item Simulatie berekende temperatuur op hetzelfde punt: 241.55$^{\circ}$C
+\end{itemize}
+
+\noindent De resultaten komen dus redelijk goed overeen, met een relatief kleine afwijking.
+
+\subsection*{Vraag 14}
+
+\textit{Aangezien we nu het volledige 2D temperatuursveld hebben, kunnen we deze ook
+wat verder onderzoeken. We willen weten hoe de temperatuur verloopt op de blauwe
+lijn in figuur 3.14. Maak een figuur waarin je de temperatuur (in ◦C) langs deze lijn
+plot}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Images/Chap_3/Opdr_1/Opdracht_3_2_14.jpg}
+    \caption{Uitwerking Comsolmodel opdracht 2, vraag 14}
+\end{figure}
+
+\subsection*{Vraag 15}
+\textit{Bepaal hoeveel vermogen aan warmte door de blauwe lijn gaat. Vergeet niet dat het
+voorwerp ook een bepaalde dikte heeft. Vergelijk met de analytische berekening.}\\
+
+\noindent Het vermogen aan warmte door de blauwe lijn is berekend op 562.68 W/m. Vermenigvuldigd met de dikte van 12 cm geeft dit een totaal vermogen van 67.52 W. De analytische berekening gaf een vermogen van 68.38 W, wat redelijk goed overeenkomt met de simulatie.
+
+\subsection*{Vraag 16}
+\textit{Voeg aan je model een mesh toe. Kies hier voor Extremely Coarse. Voeg dan ook
+een nieuwe study toe. Deze study moet uitgaan van dit nieuwe mesh. Bij de settings
+van de study kun je nagaan of dit goed gaat door bij Mesh Selection te kijken. Indien
+correct, los de nieuwe study op zodat je een nieuwe dataset krijgt.}\\
+
+Gedaan :)
+
+\subsection*{Vraag 17}
+\textit{Om de resultaten van de twee studies te vergelijken zouden we een plot kunnen maken
+van de temperatuur langs de blauwe lijn van figuur 3.14. Maak deze plot door twee
+Line Graphs toe te voegen aan één figuur. Let er goed op dat de Line Graph naar
+de juiste dataset verwijst. Licht toe of de resultaten van het mesh afhangen.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Images/Chap_3/Opdr_1/Opdracht_3_2_17.jpg}
+    \caption{Uitwerking Comsolmodel opdracht 2, vraag 17}
+\end{figure}
+
+\noindent Te zien is dat de resultaten niet significant afwijken tussen de twee meshes, maar de vloei van de lijn is wel beter bij de fijnere mesh. Mocht dit uitmaken voor het onderzoek, dan is deze fijnere mesh wel beter. Indien alleen het eindresultaat van belang is, dan is een grovere mesh prima.
+
+\newpage
+\subsection*{Vraag 18}
+
+\textit{Voeg nu nog een mesh toe en zet deze op extremely fine. Voeg daarna ook een nieuwe
+study toe. Simuleer het model op dit nieuwe mesh. Voeg dan in de figuur van de
+vorige vraag ook de temperatuur van deze simulatie toe. Is er een groot verschil
+tussen de normal en de extremely fine mesh? Welk mesh zou je op basis van deze
+figuur adviseren te gebruiken?}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Images/Chap_3/Opdr_1/Opdracht_3_2_18.jpg}
+    \caption{Uitwerking Comsolmodel opdracht 2, vraag 18}
+\end{figure}
+
+\noindent De resultaten van de extremely fine mesh komen bijna perfect overeen met de resultaten van de normal mesh. De extremely fine mesh voegt dus niet veel toe aan de nauwkeurigheid van dit onderzoek, dus zou ik de normal mesh gebruiken.
+
+\newpage
+\subsection*{Vraag 19}
+\textit{Als het goed is lijkt het erop dat de temperaturen als resultaat van de normal en de
+extremely fine mesh niet veel verschillen. We zouden echter nog even kunnen kijken
+of andere grootheden ook mooi met elkaar overeenkomen. Een van deze grootheden is
+de warmtestroomdichtheid geevalueerd op de blauwe lijn van figuur 3.14. In Comsol
+heet deze de Normal conductive heat flux. Maak een figuur waar je deze grootheid plot
+voor alle drie simulaties in één figuur. Welke mesh zou je nu adviseren te gebruiken?}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Images/Chap_3/Opdr_1/Opdracht_3_2_19.jpg}
+    \caption{Uitwerking Comsolmodel opdracht 2, vraag 19}
+\end{figure}
+
+\noindent Alleen in de situatie dat de specifieke warmtestroomdichtheid van het punt DEF van belang is, zou ik de extremely fine mesh gebruiken. In elk ander geval is de normal nog steeds voldoende.
+
+
+\newpage
+\section*{Opdracht 3}
+\phantomsection
+\addcontentsline{toc}{section}{Opdracht 3}
+\markright{Opdracht 3}
+
+\noindent In de eerste oefening heb je de koeling van een aluminium plaat gesimuleerd, met
+afmetingen 0.5 × 0.25 × 0.1 m. In die oefening is de plaat in 2D gesimuleerd door de
+dwarsdoornede te beschouwen. Dus met afmetingen 0.5 × 0.1 meter. We waren daar
+geïnteresseerd in de minimale en gemiddelde temperatuur in het aluminium. Nu kun
+je je voorstellen dat deze nogal afhangen van allerlei parameters, zoals het aantal gaten
+in het blok, de straal van de gaten, de vloeistof die erdoorheen gepompt wordt en de
+snelheid van de vloeistof. Om het effect van zulke parameters te onderzoeken hebben we
+in Comsol verschillende mogelijkheden. In deze oefening gaan we deze mogelijkheden
+eens toepassen. Je kunt je model van de eerste oefening natuurlijk hergebruiken voor
+deze oefening.
+Voor deze oefening willen we ervoor zorgen dat de gaten in het blok gelijkmatig
+verdeeld zijn, zoals in figuur 3.15 weergegeven. Hierin is te zien dat de afstand van de
+rand van het blok tot de dichtsbijzijnde cilinder even groot is als de afstand tussen de
+cilinders.
+
+\subsection*{Vraag 1}
+\textit{Mocht je dit niet in je eerdere model al hebben gedaan, pas dan nu de geometrie aan,
+zodanig dat de gaten gelijkmatigverdeeld zijn én dat het aantal gaten ook ingevoerd
+kan worden als parameter.}\\
+
+Al gedaan :)
+
+\subsection*{Vraag 2}
+\textit{In de figuur zijn de randvoorwaarden te zien die op de wanden van het blok gelden.
+Voor de wanden van de gaten gebruiken we weer de heat flux voorwaarde. In de settings
+van deze conditie kiezen we voor convective heat flux en voor de heat transfer
+coefficient kiezen we Internal Forced Convection. Zorg ervoor dat de benodigde waarden
+voor de diameter van de pijp en de snelheid van het water parameters gebruikt
+worden.}\\
+
+Gedaan :)
+
+\newpage
+\subsection*{Vraag 3}
+\textit{Neem eerst een snelheid van 3 m/s voor het water. Een mesh met setting normal
+zou voldoende goed moeten zijn. Run de study en plot de temperatuur op de randen
+van de eerste twee cilinders (van links geteld).}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Images/Chap_3/Opdr_1/Opdracht_3_3_2.jpg}
+    \caption{Uitwerking Comsolmodel opdracht 3, vraag 3}
+\end{figure}
+
+\subsection*{Vraag 4}
+
+\textit{Selecteer de cilinderwanden van alle cilinders en bereken de gemiddelde temperatuur
+hiervan. Bereken ook de gemiddelde temperatuur van het aluminium.}\\
+
+\noindent De gemiddelde temperatuur langs de cilinderwanden bedraagt 43.309 $^\circ$C, en de gemiddelde temperatuur van het aluminium bedraagt 59.994 $^\circ$C.
+
+\newpage
+\subsection*{Vraag 5}
+\textit{We willen nu achterhalen hoe deze gemiddelde temperaturen veranderen als functie
+van de snelheid waarmee het water door de gaten wordt gepompt. Doe een studie
+waarbij je de snelheid van het water varieert van 1 t/m 10 m/s in stapjes van 0.5
+m/s. Plot de gemiddelde cilinderwandtemperatuur en de gemiddelde temperatuur
+van het aluminium in één figuur.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Images/Chap_3/Opdr_1/Opdracht_3_3_5.jpg}
+    \caption{Uitwerking Comsolmodel opdracht 3, vraag 5}
+\end{figure}
+
+
+\newpage
+\subsection*{Vraag 6}
+\textit{Bereken en plot ook het totale koelvermogen als functie van de watersnelheid.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Images/Chap_3/Opdr_1/Opdracht_3_3_6.jpg}
+    \caption{Uitwerking Comsolmodel opdracht 3, vraag 6}
+\end{figure}
+
+\noindent Hier is op te merken dat het om negatieve waarden gaat vanwege de koeling. Het koelende vermogen neemt dus juist toe in plaats van af.
+
+\newpage
+\subsection*{Vraag 7}
+\textit{Neem als snelheid weer de waarde 3 m/s. We willen nu nagaan wat het effect is van
+het aantal gaten dat we nemen. Doe een study waarbij je het aantal gaten varieert
+van 2 t/m 8, in stapjes van 1. Bereken wederom de gemiddelde cilinderwandtemperatuur.
+Bereken ook de gemiddelde temperatuur van het aluminium. Plot deze
+beide gemiddelde temperaturen weer in één figuur.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Images/Chap_3/Opdr_1/Opdracht_3_3_7.jpg}
+    \caption{Uitwerking Comsolmodel opdracht 3, vraag 7}
+\end{figure}
+
+\newpage
+\subsection*{Vraag 8}
+\textit{Naast het aantal gaten kunnen we ook de straal van de gaten variëren. We willen
+graag de gemiddelde temperatuur van het aluminium kunnen bepalen voor alle combinaties
+van gaten met straal 0.5, 1, 1.5 en 2 cm en aantal gaten 2 t/m 6. Voer een
+parametric study uit waarbij je twee parameters toevoegd om te bestuderen. Maak
+een table countour plot van de gemiddelde temperatuur van het aluminium.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Images/Chap_3/Opdr_1/Opdracht_3_3_8.jpg}
+    \caption{Uitwerking Comsolmodel opdracht 3, vraag 8}
+\end{figure}
+
+\section*{Opdracht 4}
+\phantomsection
+\addcontentsline{toc}{section}{Opdracht 4}
+\markright{Opdracht 4}
+
+\noindent De opdracht is om een model te maken en te onderzoeken met welke combinatie van het aantal fins en de lengte van deze fins de maximale temperatuur van 40 °C niet overschreden wordt aan de achterkant van de PCB.\\
+
+\noindent Dit is gedaan door een parametric sweep te doen met de lengte en het aantal fins.
+
+\noindent De gegeven waardes uit het dictaat zijn ingevuld, en er is voor gezorgd dat de afstand tussend de fins consistent is, zoals gedaan in opdracht 3. (Zie afbeelding hieronder)
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Images/Chap_3/Opdr_1/Opdracht_3_4_1.jpeg}
+    \caption{Weergave afstand tussen de fins}    
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Images/Chap_3/Opdr_1/Opdracht_3_4_3.png}
+    \includegraphics[width=0.8\textwidth]{Images/Chap_3/Opdr_1/Opdracht 3_4_2.png}
+    \caption{Overzicht gebruikte parameters}
+\end{figure}
+\noindent Uiteindelijk is er een plot gemaakt van de maximale temperatuur aan de achterkant van de PCB, en is er een contour plot gemaakt van de maximale temperatuur. {Zie afbeelding hieronder.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Images/Chap_3/Opdr_1/Opdracht_3_4_4.jpg}
+    \caption{Contour plot maximale temperatuur PCB}
+\end{figure}
+
+\noindent Te zien is dat het mogelijk is om de maximale temperatuur van 40 °C niet te overschrijden met een combinatie vanaf ca. 13 fins met een lengte vanaf 3 cm, or een combinatie vanaf 20 fins met een lengte vanaf 1.8 cm. Dit betreft dus de donkerrode hoek, rechtsboven in de contour plot.

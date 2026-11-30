@@ -1,0 +1,220 @@
+\chapter*{Hoofdstuk 4}
+\phantomsection
+\addcontentsline{toc}{chapter}{Hoofdstuk 4}
+
+\section*{Opdracht 1}
+\phantomsection
+\addcontentsline{toc}{section}{Opdracht 1}
+\markright{Opdracht 1}
+
+\subsection*{Vraag 1}
+\textit{Bereken het Reynoldsgetal voor deze situatie en bereken daarmee dan verwachte
+entrance length.} \vspace{1em}
+
+\noindent De volgende situatie is begschouwd: 
+\begin{itemize}[noitemsep, topsep=0pt]
+  \item \makebox[2.5cm][l]{Diameter [D]:} 2 cm
+  \item \makebox[2.5cm][l]{Dichtheid [$\rho$]:} 1000 kg/m³
+  \item \makebox[2.5cm][l]{Viscositeit [$\mu$]:} 0.001 kg/m·s
+  \item \makebox[2.5cm][l]{Snelheid [$V_{in}$]:} 5 mm/s
+\end{itemize} \vspace{1em}
+
+\noindent Het Reynoldsgetal kan worden berekend met de formule:
+\begin{equation*}
+    Re = \frac{\rho \cdot V_{in} \cdot D}{\mu}
+\end{equation*}
+
+\noindent Deze waarden invullen geeft:
+\begin{equation*}
+    Re = \frac{1000 \cdot 0.005 \cdot 0.02}{0.001} = 100
+\end{equation*}
+
+\noindent De verwachte entrance length kan worden berekend met de formule:
+\begin{equation*}
+    L_e = 0.05 \cdot Re \cdot D
+\end{equation*}
+
+\noindent Deze waarden invullen geeft:
+\begin{equation*}
+    L_e = 0.05 \cdot 100 \cdot 0.02 = 0.1 \text{ m}
+\end{equation*}
+
+\subsection*{Vraag 2}
+\textit{Voor het simuleren kunnen we gebruik maken van het feit dat de buis een symmetrie-
+as heeft. We gaan dus een axi-symmetric simulatie opzetten. Start een nieuw Comsol model. Kies in de Model Wizard voor 2D-axisymmetric. Voor de Physics kiezen we
+Single Phase flow → Laminar Flow. En als laatste een stationary study. Definieer
+parameters voor de afmetingen en de vloeistofeigenschappen. Bouw de geometrie en
+voeg een blank material toe waarbij je de vloeistofparameters gebruikt.}
+\vspace{1em}\\
+\noindent Gedaan
+
+\subsection*{Vraag 3}
+
+\textit{Bij de Physics zijn standaard alle randen gedefinieerd met een no-slip conditie. Dit
+moeten we natuurlijk aanpassen. Definieer de inlet en de outlet. Bij de inlet willen we
+een uniforme snelheid aangeven dus we kiezen voor de optie normal inflow velocity.
+Bij de outlet kiezen we de default waarde, namelijk een druk P = 0, maar let op, dit
+is de druk ten opzichte van de referentiedruk van 1 atmosfeer.}
+\vspace{1em}\\
+\noindent Gedaan
+
+\subsection*{Vraag 4}
+
+\textit{Als alles goed gegaan is kun je nu een mesh kiezen en de simulatie runnen. Standaard
+wordt het snelheidsveld geplot. Voeg hier een vectorplot van de snelheid aan toe.
+Herken je de ontwikkeling van het snelheidsprofiel? Licht toe.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Images/Chap_4/Opdracht_4_1_4.jpg}
+    \caption{Heatmap van de snelheid in de hele buis.}
+    \label{fig:vectorplot_snelheid}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Images/Chap_4/Vraag 4_3.png}
+    \caption{Vectorplot met heatmap van de snelheid in de buis.}
+    \label{fig:vectorplot_snelheid_2}
+\end{figure}
+
+\noindent Opvallend is dat aan het begin van de buis het snelheidsprofiel nog niet ontwikkeld is. Hier is de instroomsnelheid natuurlijk nog uniform. Na een bepaalde afstand (De entrance length) in de buis is het snelheidsprofiel volledig ontwikkeld en is er een parabolisch profiel zichtbaar.
+
+\subsection*{Vraag 5}
+\textit{Plot de waarde van de snelheid langs de as van de buis. Kun je de entrance length
+schatten? Komt dit overeen met wat je theoretisch verwacht? Vergelijk ook de
+maximale snelheid (dus de snelheid op de as van de buis) met wat theoretisch hiervoor
+moet gelden.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Images/Chap_4/Vraag 5.png}
+    \caption{Snelheid langs de as van de buis.}
+    \label{fig:snelheid_as}
+\end{figure}
+
+\noindent Na 0,1 meter is de snelheid bijna volledig ontwikkeld. Dit is op het 97\% punt, wat overeenkomt met de theoretische waarde van de entrance length. De maximale snelheid is 0,01 m/s, wat ook overeenkomt met de theoretische waarde van 2 keer de instroomsnelheid. 
+
+\subsection*{Vraag 6}
+
+\textit{Plot het snelheidsprofiel op een aantal verschillende plekken in de buis. Neem in
+ieder geval de inlet, 3 á 4 plekken in de entrance region en een plek waar de stroming
+volledig ontwikkeld is.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Images/Chap_4/Vraag 6.png}
+    \caption{Snelheidsprofiel in verschillende delen van de buis.}
+    \label{fig:snelheidsprofiel}
+\end{figure}
+
+\subsection*{Vraag 7}
+
+\textit{De vloeistof voelt een wrijvingskracht bij de buiswand ten gevolge van de viscositeit.
+Dit wordt shear stress (schuifspanning) genoemd, wat eigenlijk de kracht per m2
+ten gevolge van de viskeuze wrijving voorstelt. Deze shear stress hangt af van het
+snelheidsprofiel. We kunnen deze shear stress aan de buiswand visualiseren met een
+arrow line plot. Voeg zo'n plot toe aan de figuur waar ook het snelheidsveld is geplot.
+Probeer de juiste variabele te vinden in de lijst die de viskeuze stress weergeeft.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Images/Chap_4/Vraag 7.png}
+    \caption{Arrow line plot van de shear stress aan de buiswand. Snelheidsprofiel weergegeven in zwart, en de shear stress in het rood.}
+    \label{fig: shear stress}
+\end{figure}
+
+\noindent De shear stress was te vinden onder de variabele \textit{spf.K\_stress\_dr} en \textit{spf.K\_stress\_dz}.
+
+\subsection*{Vraag 8}
+
+\textit{In figuur 14-10 uit het boek zie je dat de shear stress constant is in het volledig
+ontwikkelde gebied, maar dat het groter is in de entrance region. Leg uit waarom
+dit het geval is. We willen dit nu ook visualiseren. Eerder heb je snelheid op de as
+van de buis geplot. Voeg aan deze figuur nog een Line Plot toe. Kies als lijn de
+buiswand. Plot hier de z-component van de Viscous Stress. Vergelijk je resultaat
+met de figuur uit het boek.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Images/Chap_4/Vraag 8_1.png}
+    \caption{14 10 uit het boek, met de shear stress langs de buiswand.}
+    \label{fig: shear stress lijnplot boek}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Images/Chap_4/Vraag 8.png}
+    \caption{Line plot van de shear stress aan de buiswand, met de snelheid langs de as van de buis.}
+    \label{fig: shear stress lijnplot}
+\end{figure}
+
+\noindent Omdat het snelheidsprofiel nog niet ontwikkeld is bij de entrance region, is de snelheid van de vloeistof bij de rand van de buis nog hoger, waardoor de shear stress ook hoger is. In het volledig ontwikkelde gebied is de snelheid bij de rand van de buis lager, waardoor de shear stress ook lager is.
+
+\subsection*{Vraag 9}
+
+\textit{De ontwikkeling van het snelheidsprofiel kregen we te zien in de simulatie omdat we
+bij de inlet een uniforme snelheid hebben opgelegd. Als we in plaats hiervan een druk
+opleggen, dan krijgen we alleen het volledig ontwikkelde profiel te zien. We willen
+graag dezelfde situatie als eerder simuleren, dat wil zeggen, een stroming met Re =
+100. Gebruik formules 14-21 en 14-23 uit het boek om de benodigde druk bij de inlet
+te berekenen die hoort bij dit Reynoldsgetal. Verander dan de inlet conditie en run
+de simulatie. Bekijk het snelheidsveld om te controleren dat er nu inderdaad direct
+een volledig ontwikkeld profiel is.}
+\vspace{1em}\\
+\noindent Formules 14-21 en 14-23 uit het boek geven de volgende formules:
+
+\begin{equation*}
+    \Delta P_L = f \cdot \frac{L}{D} \cdot \frac{\rho V_{avg}^2}{2}
+\end{equation*}
+\begin{equation*}
+    f = \frac{64}{Re}
+\end{equation*}
+
+Dit samenvoegen geeft:
+\begin{equation*}
+    \Delta P_L = \frac{64}{Re} \cdot \frac{L}{D} \cdot \frac{\rho V_{avg}^2}{2}
+\end{equation*}
+
+Alle bekenden invullen geeft:
+\begin{equation*}
+    \Delta P_L = \frac{64}{100} \cdot \frac{0.1}{0.02} \cdot \frac{1000 \cdot 0.005^2}{2} = 0.4 Pa
+\end{equation*}
+
+Nu vullen we deze druk in bij de inlet, en runnen we de simulatie. Het snelheidsveld is nu als volgt:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Images/Chap_4/Vraag 9.png}
+    \caption{Heatmap van de snelheid bij de inlet van de buis, met de nieuwe situatie.}
+    \label{fig:vectorplot_snelheid_3}
+\end{figure}
+
+\noindent Zoals te zien in figuur \ref{fig:vectorplot_snelheid_3} is het snelheidsprofiel nu direct volledig ontwikkeld, zoals verwacht.
+
+\subsection*{Vraag 10}
+\textit{In veel gevallen wil je de ontwikkeling van het snelheidsveld niet simuleren maar weet
+je de druk niet bij de inlaat. In Comsol kunnen we dan de randvoorwaarde Fully developed flow gebruiken. Hiervoor geef je de gemiddelde snelheid bij de inlaat aan en
+Comsol maakt daar dan het juiste snelheidsprofiel van. Gebruik deze randvoorwaarde
+om de stroming nogmaals te simuleren en vergelijk de resultaten met de vorige vraag.}
+\vspace{1em}\\
+De resultaten van de nieuwe simulatie zijn exact hetzelfde als bij de vorige vraag. Dit is wat we verwacht hadden.
+
+
+\subsection*{Vraag 11}
+
+\textit{De drukval (voor volledig ontwikkelde stroming) tussen inlaat en uitlaat wordt beschreven door vergelijking 14-21 in het boek (Cengel). In deze vergelijking staat de
+Darcy friction factor f , welke voor laminaire stroming gegegeven wordt door vergelijking 14-23. We willen nagaan of Comsol inderdaad voldoet aan vergelijking 14-23.
+Doe hiervoor een parametric study waarin je de Re-waarde varieert (Hiervoor is het
+nodig dat je bij de parameters de Re-waarde definieert en dan bijvoorbeeld de bijbehorende gemiddelde inlaatsnelheid bepaald). Gebruik dan vergelijking 14-21 om
+de friction factor te bepalen uit de simulatieresultaten. Vergelijk deze dan met de
+friction factor waarde die verkregen wordt met vergelijking 14-23.}
+
+
+\newpage
+\section*{Opdracht 2}
+\phantomsection
+\addcontentsline{toc}{section}{Opdracht 2}
+\markright{Opdracht 2}
+
